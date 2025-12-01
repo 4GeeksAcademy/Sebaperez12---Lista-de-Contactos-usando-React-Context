@@ -5,10 +5,15 @@ import {
     createRoutesFromElements,
     Route,
 } from "react-router-dom";
-import { Layout } from "./pages/Layout";
+/*
 import { Home } from "./pages/Home";
 import { Single } from "./pages/Single";
-import { Demo } from "./pages/Demo";
+import { Demo } from "./pages/Demo";*/
+import { Inicio } from "./pages/Inicio"
+import { Layout } from "./pages/Layout";
+import { Contact } from "./pages/Contact";
+import { EditContact } from "./pages/EditContact";
+
 
 export const router = createBrowserRouter(
     createRoutesFromElements(
@@ -20,11 +25,16 @@ export const router = createBrowserRouter(
 
       // Root Route: All navigation will start from here.
       <Route path="/" element={<Layout />} errorElement={<h1>Not found!</h1>} >
-
+          <Route index element={<Inicio />} />
+      <Route path= "Contact" element={<Contact />} />
+      <Route path="/edit/:id" element={<EditContact />} />
         {/* Nested Routes: Defines sub-routes within the BaseHome component. */}
-        <Route path= "/" element={<Home />} />
-        <Route path="/single/:theId" element={ <Single />} />  {/* Dynamic route for single items */}
+       
+     
+      
+    { /*  <Route path= "Home" element={<Home />} />
+        <Route path="/single/:theId" element={ <Single />} />  
         <Route path="/demo" element={<Demo />} />
-      </Route>
+   */}   </Route>
     )
 );
